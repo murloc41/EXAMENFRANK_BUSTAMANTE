@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "819877882468",
+    "firebase_url": "https://eventos-d9ec1-default-rtdb.firebaseio.com",
+    "project_id": "eventos-d9ec1",
+    "storage_bucket": "eventos-d9ec1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:819877882468:android:020fb974e8dd7c0e898d71",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbPC4fYZQswG9N4an9L_08lfYtJzcmA48"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

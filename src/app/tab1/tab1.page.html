@@ -1,17 +1,47 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>Mis Eventos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="syncEvents()">
+        <ion-icon name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">Eventos</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <ion-list>
+    <ion-item *ngFor="let evt of events$ | async" lines="none" class="event-item">
+      <ion-label>
+        <h2>{{ evt.title }}</h2>
+        <p>{{ evt.startDate | date: 'short' }}</p>
+        <p *ngIf="evt.location">📍 {{ evt.location }}</p>
+      </ion-label>
+      <div slot="end" class="event-actions">
+        <ion-button (click)="toggleAttend(evt.id)" [color]="evt.attending ? 'success' : 'medium'" size="small">
+          {{ evt.attending ? 'Yendo' : 'RSVP' }}
+        </ion-button>
+        <ion-button (click)="openGoogleCalendar(evt)" fill="outline" size="small">
+          <ion-icon slot="start" name="logo-google"></ion-icon>
+          Google
+        </ion-button>
+        <ion-button (click)="openOutlookCalendar(evt)" fill="outline" size="small">
+          <ion-icon slot="start" name="calendar-outline"></ion-icon>
+          Outlook
+        </ion-button>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/tabs/crear" color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

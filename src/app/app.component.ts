@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RealtimeSyncService } from './services/realtime-sync.service';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,7 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+  constructor(sync: RealtimeSyncService) {
+    sync.start();
+  }
 }

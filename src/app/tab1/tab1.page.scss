@@ -1,0 +1,22 @@
+.event-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 8px;
+}
+
+.event-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  
+  ion-button {
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .event-actions {
+    flex-direction: row;
+    gap: 8px;
+  }
+}

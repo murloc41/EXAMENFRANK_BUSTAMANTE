@@ -1,9 +1,21 @@
+import { initializeApp } from "firebase/app";
 // This file can be replaced during build by using the `fileReplacements` array.
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  firebase: {
+    apiKey: "AIzaSyANGa6iFesulF-tbJyuY-GhwtbvuKPOx7o",
+    authDomain: "eventos-d9ec1.firebaseapp.com",
+    projectId: "eventos-d9ec1",
+    storageBucket: "eventos-d9ec1.firebasestorage.app",
+    messagingSenderId: "819877882468",
+    appId: "1:819877882468:web:eb53f19b686fa128898d71",
+    measurementId: "G-GZMF2GZRS0"
+  },
+  enablePush: true,
+  enableCalendarExport: true
 };
 
 /*

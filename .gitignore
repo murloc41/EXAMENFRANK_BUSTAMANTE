@@ -1,3 +1,23 @@
+# Node
+node_modules/
+*.log
+
+# Ionic/Angular build outputs (keep www if you prefer to commit built assets)
+dist/
+
+# Android/Gradle build caches
+android/app/build/
+android/build/
+android/.gradle/
+.gradle/
+
+# IDE metadata
+.idea/
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
 # Specifies intentionally untracked files to ignore when using Git
 # http://git-scm.com/docs/gitignore
 

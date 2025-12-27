@@ -1,0 +1,33 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+}
+
+ion-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.divider {
+  text-align: center;
+  position: relative;
+  
+  span {
+    background: var(--ion-background-color);
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--ion-color-medium);
+  }
+}

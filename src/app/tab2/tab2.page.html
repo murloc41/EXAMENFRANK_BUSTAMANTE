@@ -1,17 +1,66 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Crear Evento</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
+      <ion-title size="large">Nuevo Evento</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-list>
+    <ion-item>
+      <ion-label position="floating">Título del evento</ion-label>
+      <ion-input [(ngModel)]="form.title" placeholder="Ej: Conferencia de tecnología"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-textarea [(ngModel)]="form.description" placeholder="Detalles del evento"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Ubicación</ion-label>
+      <ion-input 
+        [(ngModel)]="form.location" 
+        (ionInput)="onLocationInput($event)"
+        placeholder="Ej: Auditorio A o busca una dirección"
+      ></ion-input>
+    </ion-item>
+
+    <ion-list *ngIf="locationSuggestions.length > 0" class="suggestions-list">
+      <ion-item 
+        *ngFor="let suggestion of locationSuggestions" 
+        button 
+        (click)="selectLocation(suggestion)"
+        lines="full"
+      >
+        <ion-label>
+          <h3>{{ suggestion.display_name }}</h3>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-item>
+      <ion-label position="floating">Fecha y hora de inicio</ion-label>
+      <ion-input type="datetime-local" [(ngModel)]="form.startDate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Fecha y hora de fin (opcional)</ion-label>
+      <ion-input type="datetime-local" [(ngModel)]="form.endDate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>¿Es en línea?</ion-label>
+      <ion-toggle slot="end" [(ngModel)]="form.isOnline"></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" color="primary" (click)="save()" style="margin: 20px;">
+    Crear Evento
+  </ion-button>
 </ion-content>
